@@ -65,9 +65,7 @@ function HomePage() {
             <h2 className="text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.08] font-medium tracking-tight">
               {home.name.heading}
             </h2>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-muted">
-              {home.name.body}
-            </p>
+            <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-muted">{home.name.body}</p>
           </div>
         </div>
       </section>

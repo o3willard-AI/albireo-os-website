@@ -9,17 +9,17 @@ Drafted in Lovable, then reviewed and corrected on 2026-12-29. It has not been d
 
 Exact versions are locked in `bun.lock`.
 
-| Part | Version |
-| --- | --- |
-| React and React DOM | 19.2.8 |
-| TanStack Router | 1.170.42 |
-| TanStack Start (builds the static pages) | 1.168.61 |
-| Vite | 8.1.7 |
-| Tailwind CSS | 4.3.5 |
-| TypeScript | 5.9.3 |
-| Vitest | 4.1.12 |
-| Nitro (build only, a beta release) | 3.0.260603-beta |
-| `@lovable.dev/vite-tanstack-config` (build only) | 2.31.0 |
+| Part                                             | Version         |
+| ------------------------------------------------ | --------------- |
+| React and React DOM                              | 19.2.8          |
+| TanStack Router                                  | 1.170.42        |
+| TanStack Start (builds the static pages)         | 1.168.61        |
+| Vite                                             | 8.1.7           |
+| Tailwind CSS                                     | 4.3.5           |
+| TypeScript                                       | 5.9.3           |
+| Vitest                                           | 4.1.12          |
+| Nitro (build only, a beta release)               | 3.0.260603-beta |
+| `@lovable.dev/vite-tanstack-config` (build only) | 2.31.0          |
 
 ## Install, run and build
 
@@ -36,14 +36,14 @@ There is no npm lockfile, so installing with npm may pick different versions. Th
 
 ## Where things live
 
-| What | Where |
-| --- | --- |
-| Approved wording, the only source of facts | `docs/site-content.md` |
-| Page wording used by the site | `src/content/` |
-| Site address and repository address | `src/site.config.ts` |
-| Logos, icons, link preview image | `public/` (never redraw or recolor) |
-| Fonts and their licenses | `src/assets/fonts/` |
-| Built static files | `.output/public` (upload only this folder) |
+| What                                       | Where                                      |
+| ------------------------------------------ | ------------------------------------------ |
+| Approved wording, the only source of facts | `docs/site-content.md`                     |
+| Page wording used by the site              | `src/content/`                             |
+| Site address and repository address        | `src/site.config.ts`                       |
+| Logos, icons, link preview image           | `public/` (never redraw or recolor)        |
+| Fonts and their licenses                   | `src/assets/fonts/`                        |
+| Built static files                         | `.output/public` (upload only this folder) |
 
 When wording changes, update both `docs/site-content.md` and `src/content/`.
 
