@@ -1,0 +1,43 @@
+name: CI
+
+# The site is handed to another team to host — this workflow is the
+# proof every push still builds the static site and passes its tests,
+# on the pinned toolchain (Bun 1.5.0, frozen lockfile).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun 1.5.0
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Install (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Tests
+        run: bun run test
+
+      - name: Build the static site
+        run: bun run build
+
+      - name: Verify the build output
+        # The gate: the build must have written every page the host
+        # expects, so a silent prerender skip fails CI.
+        run: |
+          set -e
+          for f in index.html how-it-works/index.html your-control/index.html open-source/index.html 404.html sitemap.xml robots.txt; do
+            if [ ! -f ".output/public/$f" ]; then
+              echo "MISSING: .output/public/$f" >&2
+              exit 1
+            fi
+          done
+          echo "All build outputs present."
