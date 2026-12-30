@@ -29,18 +29,18 @@ Pause button in the desktop illustration, and faster page changes.
 
 ## Where things live
 
-| What | Where |
-| --- | --- |
-| Site address and repository address | `src/site.config.ts` (the only place) |
-| Page wording | `src/content/*.ts`, one file per page |
-| Approved wording, the source of facts | `docs/site-content.md` |
-| Pages | `src/routes/` |
-| Desktop illustration | `src/components/DesktopIllustration.tsx` |
-| Colours, fonts, illustration motion | `src/styles.css` |
-| Titles, descriptions, canonical links, link previews | `src/lib/seo.ts` |
-| sitemap.xml and robots.txt | `src/lib/site-files.ts`, written by `vite.config.ts` |
-| Logo, symbol, icons, link preview image (unchanged originals) | `public/` |
-| Fonts (Inter, Outfit) and their licences | `src/assets/fonts/` |
+| What                                                          | Where                                                |
+| ------------------------------------------------------------- | ---------------------------------------------------- |
+| Site address and repository address                           | `src/site.config.ts` (the only place)                |
+| Page wording                                                  | `src/content/*.ts`, one file per page                |
+| Approved wording, the source of facts                         | `docs/site-content.md`                               |
+| Pages                                                         | `src/routes/`                                        |
+| Desktop illustration                                          | `src/components/DesktopIllustration.tsx`             |
+| Colours, fonts, illustration motion                           | `src/styles.css`                                     |
+| Titles, descriptions, canonical links, link previews          | `src/lib/seo.ts`                                     |
+| sitemap.xml and robots.txt                                    | `src/lib/site-files.ts`, written by `vite.config.ts` |
+| Logo, symbol, icons, link preview image (unchanged originals) | `public/`                                            |
+| Fonts (Inter, Outfit) and their licences                      | `src/assets/fonts/`                                  |
 
 When the code repository opens, set `repositoryUrl` in `src/site.config.ts`.
 The Open source page then shows the "Visit the repository" button by itself.

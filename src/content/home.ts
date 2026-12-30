@@ -89,6 +89,16 @@ export const home = {
   illustration: {
     caption: "Concept illustration. Albireo OS is in early development.",
     examples,
+    // The trip note drawn inside the "document" example. Filler for the
+    // picture, not page wording: the two selected lines are the paragraph the
+    // example's exchange rewrites ("Make this paragraph friendlier.").
+    documentNote: {
+      opening: "Four days in Lisbon, staying in Alfama, a short walk from the tram stop.",
+      selectedBefore: "The tram was crowded and we had to stand the whole way to Alfama.",
+      selectedAfter:
+        "The tram was busy, so we stood the whole way to Alfama, and it was worth it for the view.",
+      closing: "We kept the last evening free for the miradouro at sunset.",
+    },
     // Functional labels and the placeholder names drawn inside the illustration.
     labels: {
       heading: "Example conversations",

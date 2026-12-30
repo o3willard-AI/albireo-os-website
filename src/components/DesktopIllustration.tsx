@@ -12,7 +12,7 @@ import { home, type Example } from "@/content/home";
  * reduced motion, and the Pause button stops it for everyone.
  */
 
-const { examples, labels, caption } = home.illustration;
+const { examples, labels, caption, documentNote } = home.illustration;
 
 // Timing, in seconds.
 const FIRST_MESSAGE = 0.5;
@@ -166,7 +166,13 @@ function Scene({ example, frozen }: { example: Example; frozen: boolean }) {
       <div aria-hidden="true" className="starfield absolute inset-0 rounded-[inherit]" />
 
       {/* Open apps. On phones this stays a short strip so the chat is easy to read. */}
-      <div className="relative flex h-36 gap-[1.6%] px-[4%] pt-[4%] md:h-auto md:min-h-0 md:flex-1 md:px-[6%]">
+      <div
+        className={`relative flex gap-[1.6%] px-[4%] pt-[4%] md:h-auto md:min-h-0 md:flex-1 md:px-[6%] ${
+          // The document scene draws a real note on phones, so its strip has to
+          // fit the selected paragraph as well as the window title.
+          example.scene === "document" ? "h-44" : "h-36"
+        }`}
+      >
         {example.scene === "document" && <DocumentApp example={example} />}
         {example.scene === "activity" && <ActivityApps example={example} />}
       </div>
@@ -193,9 +199,7 @@ function Messages({ example, className = "" }: { example: Example; className?: s
               : "self-start rounded-[1.1em] rounded-bl-[0.3em] bg-bubble text-navy"
           }`}
         >
-          <span className="sr-only">
-            {message.from === "you" ? labels.you : labels.albireo}:{" "}
-          </span>
+          <span className="sr-only">{message.from === "you" ? labels.you : labels.albireo}: </span>
           {message.text}
         </li>
       ))}
@@ -241,7 +245,10 @@ function AppWindow({
       style={style}
       className={`flex min-w-0 flex-1 flex-col overflow-hidden rounded-[0.8em] bg-white text-navy shadow-window ${className}`}
     >
-      <div aria-hidden="true" className="truncate bg-bubble px-[1em] py-[0.45em] text-[0.85em] font-medium">
+      <div
+        aria-hidden="true"
+        className="truncate bg-bubble px-[1em] py-[0.45em] text-[0.85em] font-medium"
+      >
         {title}
       </div>
       <div className="flex min-h-0 flex-1">
@@ -282,15 +289,32 @@ function DocumentApp({ example }: { example: Example }) {
       <div className="font-display text-[1.3em] leading-tight font-semibold">
         {labels.document.title}
       </div>
-      <Line width="88%" className="mt-[0.9em]" />
-      <Line width="78%" className="hidden md:block" />
-      <div className="mt-[0.8em] -mx-[0.5em] rounded-[0.5em] bg-selection px-[0.5em] pt-[0.1em] pb-[0.6em]">
-        <span className="scene-rewrite mt-[0.6em] block h-[0.5em] rounded-full bg-selection-line" style={rewritten("97%", "88%")} />
-        <span className="scene-rewrite mt-[0.6em] block h-[0.5em] rounded-full bg-selection-line" style={rewritten("84%", "96%")} />
-        <span className="scene-rewrite mt-[0.6em] block h-[0.5em] rounded-full bg-selection-line" style={rewritten("58%", "70%")} />
+      <p className="mt-[0.9em] hidden leading-snug text-ink-muted md:block">
+        {documentNote.opening}
+      </p>
+      {/*
+        The paragraph the person selected. Its highlight sweeps away and back
+        (scene-rewrite, unchanged) while the wording becomes the friendlier
+        version, timed to the reply like the rest of the scene. Both lines share
+        one grid cell, so the window does not jump as the text changes.
+      */}
+      <div className="relative mt-[0.8em] -mx-[0.5em] grid px-[0.5em] pt-[0.1em] pb-[0.6em]">
+        <span
+          aria-hidden="true"
+          className="scene-rewrite absolute inset-y-0 left-0 rounded-[0.5em] bg-selection"
+          style={rewritten("100%", "100%")}
+        />
+        <p className="relative col-start-1 row-start-1 leading-snug">
+          {documentNote.selectedBefore}
+        </p>
+        <p
+          className="scene-in relative col-start-1 row-start-1 bg-selection leading-snug"
+          style={delay(1, 0.55)}
+        >
+          {documentNote.selectedAfter}
+        </p>
       </div>
-      <Line width="86%" className="mt-[1em]" />
-      <Line width="66%" />
+      <p className="mt-[1em] hidden leading-snug text-ink-muted md:block">{documentNote.closing}</p>
     </AppWindow>
   );
 }
@@ -299,7 +323,10 @@ function DocumentApp({ example }: { example: Example }) {
 function ActivityApps({ example }: { example: Example }) {
   const replyStep = Math.max(example.messages.length - 1, 0);
   const side = (
-    <div aria-hidden="true" className="hidden w-[28%] shrink-0 border-l border-rule p-[0.5em] md:block">
+    <div
+      aria-hidden="true"
+      className="hidden w-[28%] shrink-0 border-l border-rule p-[0.5em] md:block"
+    >
       <div className="text-[0.7em] font-medium text-ink-muted">{labels.chat}</div>
       <span className="mt-[0.5em] ml-auto block h-[0.9em] w-[80%] rounded-full bg-selection" />
       <span className="mt-[0.4em] block h-[0.9em] w-[85%] rounded-full bg-bubble" />
@@ -308,20 +335,35 @@ function ActivityApps({ example }: { example: Example }) {
 
   return (
     <>
-      <AppWindow title={labels.apps.browser} side={side} style={delay(replyStep, 0.2)} className="scene-in">
+      <AppWindow
+        title={labels.apps.browser}
+        side={side}
+        style={delay(replyStep, 0.2)}
+        className="scene-in"
+      >
         <span className="block h-[1em] rounded-full bg-bubble" />
         <span className="mt-[0.7em] block h-[3.2em] rounded-[0.4em] bg-selection md:h-[5.5em]" />
         <Line width="90%" />
         <Line width="64%" />
       </AppWindow>
-      <AppWindow title={labels.apps.notes} side={side} style={delay(replyStep, 0.4)} className="scene-in">
+      <AppWindow
+        title={labels.apps.notes}
+        side={side}
+        style={delay(replyStep, 0.4)}
+        className="scene-in"
+      >
         <span className="block h-[0.8em] w-[62%] rounded-full bg-navy/70" />
         <Line width="92%" className="mt-[0.9em]" />
         <Line width="80%" />
         <Line width="88%" />
         <Line width="52%" />
       </AppWindow>
-      <AppWindow title={labels.apps.budget} side={side} style={delay(replyStep, 0.6)} className="scene-in">
+      <AppWindow
+        title={labels.apps.budget}
+        side={side}
+        style={delay(replyStep, 0.6)}
+        className="scene-in"
+      >
         {["58%", "44%", "66%", "50%"].map((width, i) => (
           <span key={i} className="mb-[0.6em] flex items-center justify-between gap-[0.6em]">
             <span className="block h-[0.5em] rounded-full bg-rule" style={{ width }} />
