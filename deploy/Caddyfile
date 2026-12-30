@@ -1,0 +1,32 @@
+# Albireo OS public site — Caddy (the VPS runs Caddy, not nginx).
+# Deployed to /etc/caddy/Caddyfile on 2.24.196.6; web root /var/www/albireoos.org.
+# HTTPS + certificates are automatic (Let's Encrypt via Caddy auto-HTTPS).
+
+# ── albireoos.org ─────────────────────────────────────────
+albireoos.org {
+    root * /var/www/albireoos.org
+    encode gzip zstd
+
+    # Canonical no-slash URLs: /how-it-works/ -> /how-it-works
+    @trailing path_regexp ^(.+)/$
+    redir @trailing {http.regexp.1} 301
+
+    # Serve clean URLs directly (without Caddy's own no-slash->slash 308,
+    # which would loop against the redir above).
+    try_files {path} {path}/index.html
+
+    # Hashed asset filenames: cache forever
+    header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+    file_server
+}
+
+# www -> apex (single canonical host)
+www.albireoos.org {
+    redir https://albireoos.org{uri} 301
+}
+
+# Retired domain -> canonical host, path preserved
+albireoos.com, www.albireoos.com {
+    redir https://albireoos.org{uri} 301
+}
